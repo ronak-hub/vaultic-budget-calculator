@@ -1,5 +1,4 @@
-const API =
-  "http://127.0.0.1:8000";
+import { API_BASE_URL } from "./config";
 
 
 // =====================================
@@ -12,7 +11,7 @@ export async function fetchBudgetData(
 ) {
 
   const res = await fetch(
-    `${API}/api/calculate-budget`,
+    `${API_BASE_URL}/api/calculate-budget`,
     {
       method: "POST",
 
@@ -45,7 +44,7 @@ export async function fetchAnalytics(
 ) {
 
   const res = await fetch(
-    `${API}/api/analytics/${userId}`
+    `${API_BASE_URL}/api/analytics/${userId}`
   );
 
   return await res.json();
@@ -61,7 +60,7 @@ export async function fetchCategorySummary(
 ) {
 
   const res = await fetch(
-    `${API}/api/category-summary/${userId}`
+    `${API_BASE_URL}/api/category-summary/${userId}`
   );
 
   return await res.json();
@@ -77,7 +76,7 @@ export async function fetchMonthlyTrend(
 ) {
 
   const res = await fetch(
-    `${API}/api/monthly-trend/${userId}`
+    `${API_BASE_URL}/api/monthly-trend/${userId}`
   );
 
   return await res.json();
@@ -93,7 +92,7 @@ export async function fetchPrediction(
 ) {
 
   const res = await fetch(
-    `${API}/api/prediction/${userId}`
+    `${API_BASE_URL}/api/prediction/${userId}`
   );
 
   return await res.json();

@@ -9,6 +9,7 @@ import ExpenseList from "./components/ExpenseList";
 import AnalyticsPanel from "./components/AnalyticsPanel";
 import BudgetPanel from "./components/BudgetPanel";
 import PredictionPanel from "./components/PredictionPanel";
+import { API_BASE_URL } from "./services/config";
 
 interface Expense {
   id: number;
@@ -48,8 +49,8 @@ export default function Dashboard() {
       setLoading(true);
 
       const [expenseRes, analyticsRes] = await Promise.all([
-        fetch(`http://127.0.0.1:8000/api/expenses/${id}`),
-        fetch(`http://127.0.0.1:8000/api/analytics/${id}`)
+        fetch(`${API_BASE_URL}/api/expenses/${id}`),
+        fetch(`${API_BASE_URL}/api/analytics/${id}`)
       ]);
 
       const expenseResult = await expenseRes.json();

@@ -5,6 +5,7 @@
 from collections import defaultdict
 from datetime import datetime
 from math import ceil, log
+import os
 from typing import Dict, List
 from uuid import uuid4
 
@@ -46,6 +47,16 @@ class ExpenseCreate(SQLModel):
 
 app = FastAPI()
 
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:5174,http://127.0.0.1:5174",
+    ).split(",")
+    if origin.strip()
+]
+
 
 # =====================================
 # CORS FIX
@@ -53,14 +64,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174"
-    ],
-
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -77,6 +81,11 @@ def health():
     return {
         "status": "Vaultic backend online"
     }
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
 
 
 @app.on_event("startup")

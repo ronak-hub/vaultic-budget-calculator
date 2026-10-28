@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:8000";
+import { API_BASE_URL } from "./config";
 
 export const api = {
   getUser() {
@@ -8,7 +8,7 @@ export const api = {
 
   async getExpenses(userId: number) {
     const response = await fetch(
-      `${API}/api/expenses/${userId}`
+      `${API_BASE_URL}/api/expenses/${userId}`
     );
 
     return response.json();
@@ -16,7 +16,7 @@ export const api = {
 
   async getAnalytics(userId: number) {
     const response = await fetch(
-      `${API}/api/analytics/${userId}`
+      `${API_BASE_URL}/api/analytics/${userId}`
     );
 
     return response.json();
@@ -29,7 +29,7 @@ export const api = {
     category: string;
   }) {
     const response = await fetch(
-      `${API}/api/expenses`,
+      `${API_BASE_URL}/api/expenses`,
       {
         method: "POST",
         headers: {

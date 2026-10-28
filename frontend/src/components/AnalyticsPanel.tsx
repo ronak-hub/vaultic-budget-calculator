@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../services/config";
 
 import {
   PieChart,
@@ -97,7 +98,7 @@ export default function AnalyticsPanel() {
         // ============================
 
         const catRes = await fetch(
-          `http://127.0.0.1:8000/api/category-summary/${userId}`
+          `${API_BASE_URL}/api/category-summary/${userId}`
         );
 
         const catJson =
@@ -121,7 +122,7 @@ export default function AnalyticsPanel() {
         // ============================
 
         const trendRes = await fetch(
-          `http://127.0.0.1:8000/api/monthly-trend/${userId}`
+          `${API_BASE_URL}/api/monthly-trend/${userId}`
         );
 
         const trendJson =
@@ -137,7 +138,7 @@ export default function AnalyticsPanel() {
 
         const analyticsRes =
           await fetch(
-            `http://127.0.0.1:8000/api/analytics/${userId}`
+            `${API_BASE_URL}/api/analytics/${userId}`
           );
 
         const analyticsJson =

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_BASE_URL } from "../services/config";
 
 interface Props {
   readonly userId: number;
@@ -22,7 +23,7 @@ export default function ExpenseForm({
     if (!title || !amount) return;
 
     await fetch(
-      "http://127.0.0.1:8000/api/expenses",
+      `${API_BASE_URL}/api/expenses`,
       {
         method: "POST",
         headers: {

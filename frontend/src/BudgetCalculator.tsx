@@ -9,6 +9,7 @@ import {
   BarChart3,
   Trash2,
 } from "lucide-react";
+import { API_BASE_URL } from "./services/config";
 
 interface UserType {
   id: number;
@@ -44,8 +45,6 @@ interface AnalyticsData {
     amount: number;
   } | null;
 }
-
-const API = "http://127.0.0.1:8000";
 
 export default function BudgetCalculator() {
   const [income, setIncome] = useState(50000);
@@ -89,7 +88,7 @@ export default function BudgetCalculator() {
   const fetchUsers = useCallback(async () => {
     try {
       const response = await fetch(
-        `${API}/api/users`
+        `${API_BASE_URL}/api/users`
       );
 
       const result = await response.json();
@@ -111,7 +110,7 @@ export default function BudgetCalculator() {
 
     try {
       const response = await fetch(
-        `${API}/api/expenses/${selectedUser}`
+        `${API_BASE_URL}/api/expenses/${selectedUser}`
       );
 
       const result = await response.json();
@@ -127,7 +126,7 @@ export default function BudgetCalculator() {
 
     try {
       const response = await fetch(
-        `${API}/api/calculate-budget`,
+        `${API_BASE_URL}/api/calculate-budget`,
         {
           method: "POST",
           headers: {
@@ -155,7 +154,7 @@ export default function BudgetCalculator() {
 
       try {
         const response = await fetch(
-          `${API}/api/analytics/${selectedUser}`
+          `${API_BASE_URL}/api/analytics/${selectedUser}`
         );
 
         const result =
@@ -173,7 +172,7 @@ export default function BudgetCalculator() {
 
       try {
         const response = await fetch(
-          `${API}/api/predict/${selectedUser}`
+          `${API_BASE_URL}/api/predict/${selectedUser}`
         );
 
         const result =
@@ -202,7 +201,7 @@ export default function BudgetCalculator() {
   const addUser = async () => {
     if (!newUserName.trim()) return;
 
-    await fetch(`${API}/api/users`, {
+    await fetch(`${API_BASE_URL}/api/users`, {
       method: "POST",
       headers: {
         "Content-Type":
@@ -222,7 +221,7 @@ export default function BudgetCalculator() {
     if (!title || !amount) return;
 
     await fetch(
-      `${API}/api/expenses`,
+      `${API_BASE_URL}/api/expenses`,
       {
         method: "POST",
         headers: {
@@ -248,7 +247,7 @@ export default function BudgetCalculator() {
     expenseId: number
   ) => {
     await fetch(
-      `${API}/api/expenses/${expenseId}`,
+      `${API_BASE_URL}/api/expenses/${expenseId}`,
       {
         method: "DELETE",
       }

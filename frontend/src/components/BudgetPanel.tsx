@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { type BudgetData, useFinanceStore }
 from "../store/useFinanceStore";
+import { API_BASE_URL } from "../services/config";
 
 export default function BudgetPanel() {
 
@@ -47,7 +48,7 @@ export default function BudgetPanel() {
       setLoading(true);
 
       const res = await fetch(
-        "http://127.0.0.1:8000/api/calculate-budget",
+        `${API_BASE_URL}/api/calculate-budget`,
         {
           method: "POST",
 

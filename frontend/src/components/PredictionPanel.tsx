@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../services/config";
 
 interface PredictionData {
 
@@ -45,7 +46,7 @@ export default function PredictionPanel() {
         setLoading(true);
 
         const res = await fetch(
-          "http://127.0.0.1:8000/api/calculate-budget",
+          `${API_BASE_URL}/api/calculate-budget`,
           {
             method: "POST",
 
